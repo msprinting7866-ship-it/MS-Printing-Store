@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS Printing & Stationary Gift Items | Online Store</title>
+<meta name="description" content="Shop stationery, gift items and printing services from MS Printing & Stationary Gift Items, Karachi.">
+<style>
+:root{--gold:#d6ad55;--gold2:#f2d58c;--ink:#111;--paper:#f7f5ef;--muted:#777}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#171717;font-family:Arial,Helvetica,sans-serif}
+header{background:#101010;color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+.wrap{max-width:1160px;margin:auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0}
+.brand{font-weight:800;letter-spacing:.3px;font-size:20px}.brand span{color:var(--gold2)}.tag{color:#c9c9c9;font-size:12px;margin-top:4px}
+button,.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}
+.gold{background:var(--gold);color:#151515}.dark{background:#171717;color:#fff}.outline{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.hero{background:linear-gradient(110deg,#121212 0%,#28231a 60%,#51401e 100%);color:white;padding:58px 0}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px;max-width:700px}.hero p{color:#e5dfd2;max-width:570px;line-height:1.6}
+.hero strong{color:var(--gold2)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section{padding:35px 0}.section h2{font-size:25px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select,.field{padding:12px;border:1px solid #ddd;border-radius:8px;background:white;font:inherit}
+.tools input{flex:1;min-width:190px}.tools select{min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:17px}
+.card{background:#fff;border:1px solid #e8e4da;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #00000008}
+.pic{height:150px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#eee5d1,#d8c18b)}
+.info{padding:15px}.category{font-size:11px;color:#8b6b28;text-transform:uppercase;font-weight:800;letter-spacing:1px}
+.info h3{margin:7px 0;font-size:17px}.desc{font-size:13px;color:#777;min-height:32px}.price{font-weight:800;font-size:18px;margin:12px 0;color:#201b10}
+.card button{width:100%}.empty{padding:25px;background:white;border-radius:10px;color:#777}
+.cartbox{background:#fff;border:1px solid #e7e0d1;border-radius:13px;padding:18px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eee}
+.cartline small{display:block;color:#777;margin-top:4px}.qty{display:flex;gap:7px;align-items:center}.qty button{padding:5px 9px;background:#eee}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:16px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{width:100%;margin:5px 0 10px}.field.full{grid-column:1/-1}
+footer{background:#111;color:#ddd;padding:28px 0;margin-top:30px}footer strong{color:var(--gold2)}
+.note{font-size:12px;color:#777;line-height:1.5}.pill{display:inline-block;border:1px solid #6e5727;color:#f2d58c;border-radius:30px;padding:6px 11px;font-size:12px}
+a{color:inherit}
+@media(max-width:620px){.top{align-items:flex-start}.brand{font-size:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:42px 0}}
+</style></head>
+<body>
+<header><div class="wrap top"><div><div class="brand">MS <span>PRINTING & STATIONARY GIFT ITEMS</span></div><div class="tag">Printing · Stationery · Gift Items</div></div><button class="gold" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Cart (<b id="cartCount">0</b>)</button></div></header>
+<section class="hero"><div class="wrap"><span class="pill">ONLINE STORE · KARACHI</span><h1>Your Printing, Stationery &<br><strong>Gift Items Store.</strong></h1><p>Browse our products, add items to your cart and send your order directly to MS Printing on WhatsApp.</p><div class="actions"><a class="btn gold" href="#shop">Shop Products</a><a class="btn outline" href="https://wa.me/923042109627" target="_blank">Chat on WhatsApp</a></div></div></section>
+<main class="wrap">
+<section class="section" id="shop"><h2>Shop Products</h2><p class="sub">Common shop items are added as a starter catalogue. Prices are estimated examples only; please confirm your actual stock and rates before accepting orders.</p>
+<div class="tools"><input id="search" placeholder="Search products..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Stationery</option><option>Gift Items</option><option>Printing</option></select></div>
+<div class="grid" id="products"></div></section>
+<section class="section" id="cart"><h2>Your Cart & Checkout</h2><p class="sub">Review your items and send the order to our WhatsApp number.</p><div class="cartbox"><div id="cartItems"><div class="empty">Your cart is empty. Add products to get started.</div></div><div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+<h3>Customer details</h3><div class="formgrid"><input class="field" id="customer" placeholder="Your full name"><input class="field" id="phone" placeholder="Your phone number" type="tel"><input class="field full" id="address" placeholder="Delivery address (or write store pickup)"><textarea class="field full" id="instructions" rows="2" placeholder="Order notes (optional)"></textarea></div>
+<button class="gold" style="width:100%" onclick="checkout()">Place Order on WhatsApp</button><p class="note">Payment and delivery will be confirmed by the shop on WhatsApp. This starter store does not collect online card payments.</p></div></section>
+<section class="section"><h2>Contact & Store Information</h2><div class="cartbox"><p><b>MS Printing & Stationary Gift Items</b></p><p>Main Azeem Pura Stop, Shah Faisal Colony, Karachi, Pakistan — 75230</p><p>WhatsApp: <a href="https://wa.me/923042109627">0304-2109627</a></p><p>Email: <a href="mailto:msprinting7866@gmail.com">msprinting7866@gmail.com</a></p><a class="btn dark" href="https://wa.me/923042109627" target="_blank">Contact Shop</a></div></section>
+</main>
+<footer><div class="wrap"><strong>MS PRINTING & STATIONARY GIFT ITEMS</strong><p>Main Azeem Pura Stop, Shah Faisal Colony, Karachi, Pakistan · 75230</p><p>WhatsApp: 0304-2109627 · Email: msprinting7866@gmail.com</p><small>© <span id="year"></span> MS Printing</small></div></footer>
+<script>
+const products = [
+ // Stationery — example prices in PKR; confirm actual shop rates.
+ {id:1,name:"Ball Pen",category:"Stationery",price:50,emoji:"🖊️",desc:"Everyday writing pen — estimated price"},
+ {id:2,name:"School Notebook",category:"Stationery",price:180,emoji:"📓",desc:"School and office notebook — estimated price"},
+ {id:3,name:"Pencil",category:"Stationery",price:30,emoji:"✏️",desc:"HB writing pencil — estimated price"},
+ {id:4,name:"Eraser",category:"Stationery",price:20,emoji:"◻️",desc:"Pencil eraser — estimated price"},
+ {id:5,name:"Sharpener",category:"Stationery",price:30,emoji:"🔺",desc:"Pencil sharpener — estimated price"},
+ {id:6,name:"Scale / Ruler",category:"Stationery",price:40,emoji:"📏",desc:"School ruler — estimated price"},
+ {id:7,name:"Geometry Box",category:"Stationery",price:350,emoji:"📐",desc:"Math geometry set — estimated price"},
+ {id:8,name:"Color Pencil Set",category:"Stationery",price:250,emoji:"🖍️",desc:"Colour pencils for drawing — estimated price"},
+ {id:9,name:"Marker",category:"Stationery",price:100,emoji:"🖍️",desc:"Board/permanent marker — estimated price"},
+ {id:10,name:"Highlighter",category:"Stationery",price:100,emoji:"🖌️",desc:"Highlighting marker — estimated price"},
+ {id:11,name:"Glue Stick",category:"Stationery",price:100,emoji:"🧴",desc:"Paper glue stick — estimated price"},
+ {id:12,name:"Stapler",category:"Stationery",price:350,emoji:"📎",desc:"Desktop stapler — estimated price"},
+ {id:13,name:"Staple Pins",category:"Stationery",price:50,emoji:"🧷",desc:"Stapler pins pack — estimated price"},
+ {id:14,name:"Document File",category:"Stationery",price:100,emoji:"📁",desc:"Office/document file — estimated price"},
+ {id:15,name:"A4 Paper Ream",category:"Stationery",price:1500,emoji:"📄",desc:"A4 copier paper — estimated price"},
+ {id:16,name:"Register",category:"Stationery",price:250,emoji:"📚",desc:"Large writing register — estimated price"},
+ {id:17,name:"Sketch Book",category:"Stationery",price:300,emoji:"🎨",desc:"Drawing and sketch book — estimated price"},
+ {id:18,name:"Chart Paper",category:"Stationery",price:50,emoji:"🗒️",desc:"School project chart sheet — estimated price"},
+ // Gift items — example prices in PKR; confirm actual shop rates.
+ {id:19,name:"Gift Mug",category:"Gift Items",price:450,emoji:"☕",desc:"Decorative gift mug — estimated price"},
+ {id:20,name:"Gift Box",category:"Gift Items",price:650,emoji:"🎁",desc:"Gift packing box — estimated price"},
+ {id:21,name:"Keychain",category:"Gift Items",price:150,emoji:"🔑",desc:"Small gift keychain — estimated price"},
+ {id:22,name:"Teddy Bear",category:"Gift Items",price:900,emoji:"🧸",desc:"Soft toy — estimated price; size varies"},
+ {id:23,name:"Photo Frame",category:"Gift Items",price:500,emoji:"🖼️",desc:"Decorative photo frame — estimated price"},
+ {id:24,name:"Greeting Card",category:"Gift Items",price:150,emoji:"💌",desc:"Birthday and occasion card — estimated price"},
+ {id:25,name:"Gift Wrapping",category:"Gift Items",price:150,emoji:"🎀",desc:"Gift wrapping service — estimated price"},
+ {id:26,name:"Water Bottle",category:"Gift Items",price:450,emoji:"🥤",desc:"Reusable bottle — estimated price"},
+ {id:27,name:"Gift Diary",category:"Gift Items",price:350,emoji:"📔",desc:"Diary/notebook gift — estimated price"},
+ // Printing services — example prices in PKR; confirm size, quantity and final rate.
+ {id:28,name:"Black & White Photocopy",category:"Printing",price:10,emoji:"🖨️",desc:"Per A4 page — estimated rate"},
+ {id:29,name:"A4 Colour Print",category:"Printing",price:50,emoji:"🌈",desc:"Per A4 page — estimated rate"},
+ {id:30,name:"Document Lamination",category:"Printing",price:100,emoji:"📄",desc:"Starting example rate; depends on size"},
+ {id:31,name:"CV / Resume Print",category:"Printing",price:100,emoji:"📑",desc:"Print service; design/typing extra if required"},
+ {id:32,name:"Visiting Cards",category:"Printing",price:800,emoji:"💳",desc:"Example starting price; quantity and design affect rate"},
+ {id:33,name:"Spiral Binding",category:"Printing",price:150,emoji:"📚",desc:"Starting example rate; depends on pages and size"},
+ {id:34,name:"Letterhead Printing",category:"Printing",price:1500,emoji:"📝",desc:"Example starting price; confirm quantity and paper"}
+];
+let cart = [];
+const money = n => "Rs. " + n.toLocaleString("en-PK");
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(), cat=document.getElementById("category").value;
+ const list=products.filter(p=>(cat==="All"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="gold" onclick="add(${p.id})">Add to Cart</button></div></article>`).join(""):'<div class="empty">No products found.</div>';
+}
+function add(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart();}
+function change(id,d){const item=cart.find(x=>x.id===id);if(item)item.qty+=d;cart=cart.filter(x=>x.qty>0);renderCart();}
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty. Add products to get started.</div>';document.getElementById("total").textContent=money(0);return;}
+ box.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartline"><div><b>${p.name}</b><small>${money(p.price)} each</small></div><div class="qty"><button onclick="change(${p.id},-1)">−</button>${x.qty}<button onclick="change(${p.id},1)">+</button></div><b>${money(p.price*x.qty)}</b></div>`}).join("");
+ document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));
+}
+function checkout(){
+ if(!cart.length){alert("Please add at least one product.");return;}
+ const name=document.getElementById("customer").value.trim(), phone=document.getElementById("phone").value.trim(), address=document.getElementById("address").value.trim();
+ if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return;}
+ const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `• ${p.name} x ${x.qty} = ${money(p.price*x.qty)}`}).join("\n");
+ const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+ const msg=`Assalam-o-Alaikum! I want to place an order from MS Printing & Stationary Gift Items.\n\n${lines}\n\nTotal: ${money(total)}\n\nName: ${name}\nCustomer phone: ${phone}\nAddress: ${address}\nNotes: ${document.getElementById("instructions").value}`;
+ window.open("https://wa.me/923042109627?text="+encodeURIComponent(msg),"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+</script></body></html>
